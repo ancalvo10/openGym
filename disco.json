@@ -1,0 +1,29 @@
+
+{
+  "version": "1.0",
+  "services": {
+    "web": {
+      "image": "opengym-web",
+      "port": 80
+    },
+    "api": {
+      "image": "opengym-api",
+      "volumes": [
+        {
+          "name": "opengym-data",
+          "destinationPath": "/data"
+        }
+      ]
+    }
+  },
+  "images": {
+    "opengym-api": {
+      "dockerfile": "api/Dockerfile",
+      "context": "api"
+    },
+    "opengym-web": {
+      "dockerfile": "web/Dockerfile",
+      "context": "."
+    }
+  }
+}
